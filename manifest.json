@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "JSON Lens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Smart JSON viewer with JSONPath copy, color swatches, and Pydantic/TypeScript codegen.",
   "permissions": ["storage", "activeTab"],
   "action": {
