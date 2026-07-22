@@ -85,11 +85,13 @@
     toggleBtn.textContent = "Raw";
     const copyPyBtn = document.createElement("button");
     copyPyBtn.textContent = "Copy Pydantic";
+    const copyTsBtn = document.createElement("button");
+    copyTsBtn.textContent = "Copy TS";
     const search = document.createElement("input");
     search.placeholder = "Filter keys...";
     const toast = document.createElement("span");
     toast.className = "jl-toast";
-    bar.append(toggleBtn, copyPyBtn, search, toast);
+    bar.append(toggleBtn, copyPyBtn, copyTsBtn, search, toast);
 
     const tree = document.createElement("div");
     tree.className = "jl-tree";
@@ -160,6 +162,12 @@
     copyPyBtn.addEventListener("click", () => {
       navigator.clipboard.writeText(toPydantic(value));
       flash(`Copied ${toPascal("Root")} Pydantic model`);
+    });
+    copyTsBtn.addEventListener("click", () => {
+      const target = Array.isArray(value) ? value[0] || {} : value;
+      const fields = Object.entries(target).map(([k, v]) => `  ${k}: ${v === null ? "unknown | null" : typeof v};`).join("\n");
+      navigator.clipboard.writeText(`export interface Root {\n${fields}\n}`);
+      flash("Copied TypeScript interface");
     });
     search.addEventListener("input", draw);
 
