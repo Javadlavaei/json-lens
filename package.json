@@ -1,6 +1,6 @@
 {
   "name": "json-lens",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Smart Chrome extension to inspect JSON responses and generate TypeScript or Pydantic v2 models",
   "private": true,
   "type": "module",
